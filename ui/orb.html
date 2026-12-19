@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mentor Active</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 48px;
+      height: 48px;
+      overflow: hidden;
+      background: transparent;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .orb {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #18181b;
+      border: 1.5px solid #22c55e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+      animation: orbPulse 2.2s ease-in-out infinite;
+    }
+    .orb:hover {
+      transform: scale(1.08);
+      background: #27272a;
+      border-color: #4ade80;
+    }
+    .orb svg {
+      width: 17px;
+      height: 17px;
+      color: #4ade80;
+    }
+    @keyframes orbPulse {
+      0%, 100% { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7), 0 0 0 0 rgba(34, 197, 94, 0.35); }
+      50%      { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7), 0 0 0 5px rgba(34, 197, 94, 0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="orb" id="mentor-orb" title="Click to open Mentor">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+      <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+    </svg>
+  </div>
+  <script>
+    const { ipcRenderer } = require('electron');
+    document.getElementById('mentor-orb').addEventListener('click', () => {
+      ipcRenderer.send('orb:restore');
+    });
+  </script>
+</body>
+</html>
