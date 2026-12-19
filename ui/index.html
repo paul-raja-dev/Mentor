@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mentor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="titlebar">
+      <div class="brand">
+        <span class="dot"></span>
+        <span>Mentor</span>
+      </div>
+      <div class="titlebar-actions">
+        <button id="btn-home" class="icon-btn hidden" title="All Tracks">⌂</button>
+        <button id="btn-pin" class="icon-btn active" title="Toggle Always on Top">📌</button>
+        <button id="btn-orb" class="icon-btn" title="Collapse to Orb">—</button>
+        <button id="btn-close" class="icon-btn close" title="Quit Mentor">✕</button>
+      </div>
+    </header>
+
+    <!-- LAUNCHER VIEW -->
+    <main id="view-home" class="view">
+      <section class="hero">
+        <h1>What do you want to learn?</h1>
+        <p class="muted">Mentor sets up your workspace, opens VS Code, teaches step-by-step, and checks your code automatically.</p>
+      </section>
+
+      <form id="start-form" class="card start-card">
+        <input
+          id="topic-input"
+          type="text"
+          placeholder="e.g. Python Decorators, FastAPI, Async JS..."
+          autocomplete="off"
+          required
+        />
+        <div class="start-row">
+          <select id="level-select">
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="advanced">Advanced</option>
+          </select>
+          <button id="btn-start" type="submit" class="btn primary">Start Learning</button>
+        </div>
+      </form>
+
+      <section class="resume-section">
+        <div class="section-header">
+          <h2>Continue where you left off</h2>
+        </div>
+        <div id="tracks-list" class="tracks-list">
+          <p class="muted empty-state">Loading saved tracks...</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- LESSON VIEW -->
+    <main id="view-lesson" class="view hidden">
+      <div class="lesson-top">
+        <div>
+          <div id="lesson-topic" class="lesson-topic"></div>
+          <div id="stepper" class="stepper"></div>
+        </div>
+        <button id="btn-vscode" class="btn ghost small" title="Focus VS Code">Open VS Code</button>
+      </div>
+
+      <div class="lesson-scroll">
+        <!-- Concept -->
+        <section class="card">
+          <div class="card-label">Concept</div>
+          <h2 id="step-title" class="step-title"></h2>
+          <div id="concept-body" class="markdown-body"></div>
+        </section>
+
+        <!-- Quick Quiz -->
+        <section id="quiz-card" class="card">
+          <div class="card-label">Quick Check</div>
+          <p id="quiz-question" class="quiz-question"></p>
+          <div id="quiz-options" class="quiz-options"></div>
+          <p id="quiz-feedback" class="quiz-feedback hidden"></p>
+        </section>
+
+        <!-- Hands-on Task -->
+        <section class="card task-card">
+          <div class="task-header">
+            <div class="card-label">Hands-On Task</div>
+            <code id="target-file-badge" class="file-badge"></code>
+          </div>
+          <p id="task-instructions" class="task-instructions"></p>
+
+          <div class="task-actions">
+            <button id="btn-check" class="btn primary">Check My Work</button>
+            <button id="btn-hint" class="btn ghost">Hint</button>
+            <label class="toggle-wrap" title="Automatically run checks when you press Ctrl+S in VS Code">
+              <input id="toggle-autoeval" type="checkbox" checked />
+              <span>Auto-check (Ctrl+S)</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Evaluation Result -->
+        <section id="eval-card" class="card eval-card hidden">
+          <div id="eval-status" class="eval-status"></div>
+          <p id="eval-summary" class="eval-summary"></p>
+          <p id="eval-tip" class="eval-tip"></p>
+          <details id="eval-output-wrap" class="eval-output-wrap">
+            <summary>Test output</summary>
+            <pre id="eval-output"></pre>
+          </details>
+        </section>
+
+        <!-- Mentor Q&A -->
+        <section class="card chat-card">
+          <div class="card-label">Ask Mentor</div>
+          <div id="chat-messages" class="chat-messages"></div>
+          <form id="chat-form" class="chat-form">
+            <input id="chat-input" type="text" placeholder="Ask a question about this step..." autocomplete="off" />
+            <button type="submit" class="btn ghost small">Ask</button>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
