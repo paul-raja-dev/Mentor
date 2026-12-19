@@ -1,0 +1,13 @@
+{
+  "name": "mentor",
+  "version": "0.1.0",
+  "description": "Personal AI learning agent desktop companion",
+  "main": "ui/main.js",
+  "scripts": {
+    "start": "electron . --no-sandbox"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^35.0.0"
+  }
+}
